@@ -3,7 +3,7 @@ import Groq from 'groq-sdk';
 import { getTemplateById, getDefaultTemplate } from '@/config/prompts';
 
 const groq = new Groq({
-  apiKey: <redacted>
+  apiKey: <redacted>,
   baseURL: 'https://openrouter.ai/api/v1',
 });
 
