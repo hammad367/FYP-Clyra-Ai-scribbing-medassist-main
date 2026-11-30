@@ -3,18 +3,19 @@ import Groq from 'groq-sdk';
 import { getTemplateById, getDefaultTemplate } from '@/config/prompts';
 
 const groq = new Groq({
-  apiKey: process.env.GROQ_API_KEY,
+  apiKey: <redacted>
+  baseURL: 'https://openrouter.ai/api/v1',
 });
 
 
 export async function POST(request) {
   try {
     // Check if API key is configured
-    if (!process.env.GROQ_API_KEY) {
+    if (!process.env.OPENROUTER_API_KEY) {
       return NextResponse.json(
         { 
           error: 'API key not configured',
-          details: 'Please create a .env.local file with GROQ_API_KEY'
+          details: 'Please create a .env.local file with OPENROUTER_API_KEY'
         },
         { status: 500 }
       );
@@ -61,7 +62,7 @@ You MUST return your response as valid JSON in this exact format:
 The "content" field should contain the entire note with all sections, formatting, line breaks, and structure as specified in the template above. Use \\n for line breaks within the content string.`;
 
     const completion = await groq.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
+      model: 'meta-llama/llama-3.3-70b-instruct:free',
       messages: [
         { role: 'system', content: systemPrompt },
         {
@@ -74,10 +75,10 @@ The "content" field should contain the entire note with all sections, formatting
     });
 
     console.log(`${template.title} generated successfully`);
-    
+
     const aiResponse = completion.choices[0].message.content;
     console.log('Raw AI response:', aiResponse);
-    
+
     const result = JSON.parse(aiResponse);
     console.log('Parsed result:', result);
 
