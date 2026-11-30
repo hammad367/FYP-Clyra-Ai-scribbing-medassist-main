@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server';
 import Groq from 'groq-sdk';
 
 const groq = new Groq({
-  apiKey: process.env.GROQ_API_KEY,
+  apiKey: <redacted>
+  baseURL: 'https://openrouter.ai/api/v1',
 });
 
 const DIALOGUE_PROMPT = `The following is a mixed conversation between a doctor and a patient.
@@ -23,11 +24,11 @@ Only return valid JSON. Identify who is speaking based on context clues (medical
 export async function POST(request) {
   try {
     // Check if API key is configured
-    if (!process.env.GROQ_API_KEY) {
+    if (!process.env.OPENROUTER_API_KEY) {
       return NextResponse.json(
         { 
           error: 'API key not configured',
-          details: 'Please create a .env.local file with GROQ_API_KEY'
+          details: 'Please create a .env.local file with OPENROUTER_API_KEY'
         },
         { status: 500 }
       );
@@ -45,7 +46,7 @@ export async function POST(request) {
     console.log('Separating dialogue...');
 
     const completion = await groq.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
+      model: 'meta-llama/llama-3.3-70b-instruct:free',
       messages: [
         { role: 'system', content: DIALOGUE_PROMPT },
         {
