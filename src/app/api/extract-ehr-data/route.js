@@ -3,7 +3,8 @@ import { verifyToken } from '@/lib/auth';
 import Groq from 'groq-sdk';
 
 const groq = new Groq({
-  apiKey: process.env.GROQ_API_KEY,
+  apiKey: <redacted>
+  baseURL: 'https://openrouter.ai/api/v1',
 });
 
 export async function POST(request) {
@@ -88,7 +89,7 @@ Return ONLY a valid JSON object with this exact structure (use null for missing 
           content: extractionPrompt
         }
       ],
-      model: 'llama-3.3-70b-versatile',
+      model: 'meta-llama/llama-3.3-70b-instruct:free',
       temperature: 0.1,
       response_format: { type: 'json_object' },
     });
@@ -123,7 +124,7 @@ Return ONLY a valid JSON object with this exact structure (use null for missing 
     if (extractedData.vitalSigns) {
       const vitals = extractedData.vitalSigns;
       const hasAnyVital = Object.values(vitals).some(v => v !== null && v !== undefined);
-      
+
       if (hasAnyVital) {
         cleanedData.vitalSigns = {
           bloodPressureSystolic: vitals.bloodPressureSystolic || null,
