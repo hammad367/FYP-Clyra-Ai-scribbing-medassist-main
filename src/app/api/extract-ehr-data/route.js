@@ -3,7 +3,7 @@ import { verifyToken } from '@/lib/auth';
 import Groq from 'groq-sdk';
 
 const groq = new Groq({
-  apiKey: <redacted>
+  apiKey: <redacted>,
   baseURL: 'https://openrouter.ai/api/v1',
 });
 
