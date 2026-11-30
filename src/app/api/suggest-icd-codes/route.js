@@ -3,7 +3,8 @@ import Groq from 'groq-sdk';
 import ICD10Code from '@/models/ICD10Code';
 
 const groq = new Groq({
-  apiKey: process.env.GROQ_API_KEY,
+  apiKey: <redacted>
+  baseURL: 'https://openrouter.ai/api/v1',
 });
 
 export async function POST(request) {
@@ -43,7 +44,7 @@ Rules:
 - Do not invent or assume diagnoses`;
 
     const completion = await groq.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
+      model: 'meta-llama/llama-3.3-70b-instruct:free',
       messages: [
         { role: 'system', content: systemPrompt },
         {
@@ -60,12 +61,12 @@ Rules:
 
     // Validate suggested codes against database
     const validatedSuggestions = [];
-    
+
     if (aiResponse.suggestions && Array.isArray(aiResponse.suggestions)) {
       for (const suggestion of aiResponse.suggestions) {
         // Look up the code in database
         const codeData = await ICD10Code.getByCode(suggestion.code);
-        
+
         if (codeData) {
           validatedSuggestions.push({
             code: codeData.code,
