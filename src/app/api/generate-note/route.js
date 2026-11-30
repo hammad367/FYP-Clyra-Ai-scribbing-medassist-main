@@ -4,7 +4,7 @@ import { getTemplateById, getDefaultTemplate } from '@/config/prompts';
 
 const groq = new Groq({
   apiKey: process.env.OPENROUTER_API_KEY,
-  baseURL: 'https://openrouter.ai/api/v1',
+  baseURL: 'google/gemma-4-31b-it:free',
 });
 
 
